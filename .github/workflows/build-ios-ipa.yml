@@ -1,0 +1,24 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: xcodebuild -version
+      - run: bash adapters/ios/build-unsigned-ipa.sh dist-ios/AirPodsMotion-unsigned.ipa
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AirPodsMotion-unsigned
+          path: dist-ios/AirPodsMotion-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
